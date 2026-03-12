@@ -1,0 +1,485 @@
+# sonne.html
+ditcm
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bố Sơn Đzai - Free Casino</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:#050507;
+color:white;
+}
+
+header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px 30px;
+background:#0c0f1f;
+position:sticky;
+top:0;
+}
+
+.logo{
+font-size:24px;
+font-weight:bold;
+color:#00eaff;
+}
+
+nav a{
+margin:0 10px;
+color:white;
+text-decoration:none;
+}
+
+.hero{
+text-align:center;
+padding:100px 20px;
+background:linear-gradient(180deg,#050507,#0c0f1f);
+}
+
+.hero h1{
+font-size:50px;
+color:#00eaff;
+}
+
+.hero button{
+padding:15px 30px;
+font-size:18px;
+border:none;
+background:#00eaff;
+color:black;
+cursor:pointer;
+border-radius:8px;
+}
+
+.games{
+padding:40px;
+text-align:center;
+}
+
+.game-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:20px;
+}
+
+.game{
+background:#0c0f1f;
+padding:20px;
+border-radius:10px;
+transition:0.3s;
+}
+
+.game:hover{
+transform:scale(1.05);
+}
+
+.game button{
+margin-top:10px;
+padding:10px;
+background:#7a5cff;
+border:none;
+color:white;
+border-radius:6px;
+cursor:pointer;
+}
+
+.coin{
+position:fixed;
+top:20px;
+right:20px;
+background:#111;
+padding:10px 15px;
+border-radius:8px;
+}
+
+footer{
+text-align:center;
+padding:20px;
+background:#0c0f1f;
+margin-top:40px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">Bố Sơn Đzai</div>
+
+<nav>
+<a href="#">Home</a>
+<a href="#">Casino</a>
+<a href="#">Sports</a>
+<a href="#">Leaderboard</a>
+</nav>
+
+</header>
+
+<div class="coin">
+Coins: <span id="coins">1000</span>
+</div>
+
+<section class="hero">
+
+<h1>PLAY FREE - WIN BIG</h1>
+<p>Chơi casino miễn phí bằng coin ảo</p>
+
+<button onclick="alert('Bắt đầu chơi!')">Play Now</button>
+
+</section>
+
+<section class="games">
+
+<h2>Casino Games</h2>
+
+<div class="game-grid">
+
+<div class="game">
+<h3>Slots</h3>
+<p>Quay slot và thử vận may</p>
+<button onclick="playSlot()">Play</button>
+</div>
+
+<div class="game">
+<h3>Dice</h3>
+<p>Đoán số để thắng coin</p>
+<button onclick="playDice()">Play</button>
+</div>
+
+<div class="game">
+<h3>Coin Flip</h3>
+<p>Chọn ngửa hoặc sấp</p>
+<button onclick="playFlip()">Play</button>
+</div>
+
+<div class="game">
+<h3>Lucky Wheel</h3>
+<p>Quay vòng may mắn</p>
+<button onclick="playWheel()">Play</button>
+</div>
+
+</div>
+
+</section>
+
+<footer>
+
+<p>© 2026 Bố Sơn Đzai Free Casino</p>
+<p>Chỉ sử dụng coin ảo để giải trí</p>
+
+</footer>
+
+<script>
+
+let coins=1000
+
+function updateCoins(){
+document.getElementById("coins").innerText=coins
+}
+
+function playSlot(){
+
+let win=Math.random()
+
+if(win>0.7){
+let prize=200
+coins+=prize
+alert("Trúng slot +"+prize+" coins")
+}else{
+coins-=50
+alert("Thua 50 coins")
+}
+
+updateCoins()
+
+}
+
+function playDice(){
+
+let dice=Math.floor(Math.random()*6)+1
+
+if(dice>=4){
+coins+=100
+alert("Dice "+dice+" thắng 100 coins")
+}else{
+coins-=50
+alert("Dice "+dice+" thua 50 coins")
+}
+
+updateCoins()
+
+}
+
+function playFlip(){
+
+let result=Math.random()>0.5
+
+if(result){
+coins+=80
+alert("Ngửa! thắng 80 coins")
+}else{
+coins-=40
+alert("Sấp! thua 40 coins")
+}
+
+updateCoins()
+
+}
+
+function playWheel(){
+
+let prize=Math.floor(Math.random()*200)
+
+coins+=prize
+
+alert("Bạn quay được "+prize+" coins")
+
+updateCoins()
+
+}
+
+</script>
+
+</body>
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bố Sơn Đzai Casino</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:#050507;
+color:white;
+text-align:center;
+}
+
+header{
+background:#0c0f1f;
+padding:20px;
+font-size:24px;
+font-weight:bold;
+color:#00eaff;
+}
+
+.coins{
+margin:20px;
+font-size:20px;
+}
+
+.container{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:20px;
+padding:30px;
+}
+
+.game{
+background:#0c0f1f;
+padding:20px;
+border-radius:12px;
+transition:0.3s;
+}
+
+.game:hover{
+transform:scale(1.05);
+}
+
+button{
+padding:10px 20px;
+border:none;
+border-radius:8px;
+background:#00eaff;
+color:black;
+font-weight:bold;
+cursor:pointer;
+}
+
+button:hover{
+background:#7a5cff;
+color:white;
+}
+
+.result{
+margin-top:10px;
+font-size:18px;
+}
+
+footer{
+margin-top:40px;
+padding:20px;
+background:#0c0f1f;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+Bố Sơn Đzai Free Casino
+</header>
+
+<div class="coins">
+Coins: <span id="coin">1000</span>
+</div>
+
+<div class="container">
+
+<div class="game">
+<h2>Slots</h2>
+<button onclick="playSlots()">Spin</button>
+<div class="result" id="slotResult"></div>
+</div>
+
+<div class="game">
+<h2>Dice</h2>
+<button onclick="playDice()">Roll</button>
+<div class="result" id="diceResult"></div>
+</div>
+
+<div class="game">
+<h2>Coin Flip</h2>
+<button onclick="playFlip()">Flip</button>
+<div class="result" id="flipResult"></div>
+</div>
+
+<div class="game">
+<h2>Lucky Wheel</h2>
+<button onclick="playWheel()">Spin</button>
+<div class="result" id="wheelResult"></div>
+</div>
+
+</div>
+
+<footer>
+Chơi miễn phí bằng coin ảo
+</footer>
+
+<script>
+
+let coins = localStorage.getItem("coins")
+
+if(!coins){
+coins = 1000
+}else{
+coins = parseInt(coins)
+}
+
+updateCoins()
+
+function updateCoins(){
+document.getElementById("coin").innerText = coins
+localStorage.setItem("coins",coins)
+}
+
+function playSlots(){
+
+if(coins < 50){
+alert("Không đủ coin")
+return
+}
+
+coins -= 50
+
+let r = Math.random()
+
+if(r > 0.8){
+let win = 300
+coins += win
+document.getElementById("slotResult").innerText = "🎰 JACKPOT +"+win
+}
+else if(r > 0.5){
+let win = 120
+coins += win
+document.getElementById("slotResult").innerText = "Thắng +"+win
+}
+else{
+document.getElementById("slotResult").innerText = "Thua 50"
+}
+
+updateCoins()
+
+}
+
+function playDice(){
+
+if(coins < 40){
+alert("Không đủ coin")
+return
+}
+
+coins -= 40
+
+let dice = Math.floor(Math.random()*6)+1
+
+if(dice >=4){
+coins += 100
+document.getElementById("diceResult").innerText = "🎲 "+dice+" thắng +100"
+}else{
+document.getElementById("diceResult").innerText = "🎲 "+dice+" thua"
+}
+
+updateCoins()
+
+}
+
+function playFlip(){
+
+if(coins < 30){
+alert("Không đủ coin")
+return
+}
+
+coins -= 30
+
+let r = Math.random()
+
+if(r > 0.5){
+coins += 70
+document.getElementById("flipResult").innerText = "🪙 Ngửa thắng +70"
+}else{
+document.getElementById("flipResult").innerText = "🪙 Sấp thua"
+}
+
+updateCoins()
+
+}
+
+function playWheel(){
+
+if(coins < 20){
+alert("Không đủ coin")
+return
+}
+
+coins -= 20
+
+let win = Math.floor(Math.random()*200)
+
+coins += win
+
+document.getElementById("wheelResult").innerText = "🎡 nhận "+win+" coins"
+
+updateCoins()
+
+}
+
+</script>
+
+</body>
+</html>
